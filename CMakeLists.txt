@@ -72,23 +72,21 @@ add_library (brotli ${LIB_TYPE}
 				"brotli/enc/static_init.c"
 				"brotli/enc/utf8_util.c"
 				"brotli/tools/brotli.c"
+                "natives/src/main/cpp/brotli4j_ffm.c"
                 		"natives/src/main/cpp/common_jni.cc"
                 		"natives/src/main/cpp/decoder_jni.cc"
                 		"natives/src/main/cpp/encoder_jni.cc"
                 )
 
-# Export the C API alongside JNI for Foreign Function & Memory downcalls.
+# Only JNI and Brotli4j-specific FFM entry points are public. In particular,
+# calls inside the library must not be interposed by another Brotli build.
 if(WIN32)
-    # JNIEXPORT keeps the JNI exports. List only the C functions used by FFM;
-    # BROTLI_SHARED_COMPILATION would also dllexport unused APIs and data.
     target_sources(brotli PRIVATE "natives/src/main/cpp/brotli.def")
 else()
-    # Preserve the existing export visibility on ELF and Mach-O platforms.
-    target_compile_definitions(brotli PRIVATE
-        BROTLI_SHARED_COMPILATION
-        BROTLICOMMON_SHARED_COMPILATION
-        BROTLIDEC_SHARED_COMPILATION
-        BROTLIENC_SHARED_COMPILATION
+    set_target_properties(brotli PROPERTIES
+        C_VISIBILITY_PRESET hidden
+        CXX_VISIBILITY_PRESET hidden
+        VISIBILITY_INLINES_HIDDEN YES
     )
 endif()
 

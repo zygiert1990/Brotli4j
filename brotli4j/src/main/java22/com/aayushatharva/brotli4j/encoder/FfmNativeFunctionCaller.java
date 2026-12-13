@@ -29,16 +29,16 @@ import static java.lang.foreign.ValueLayout.JAVA_INT;
  */
 final class FfmNativeFunctionCaller implements NativeFunctionCaller {
 
-    private static final String CREATE_INSTANCE = "BrotliEncoderCreateInstance";
-    private static final String DESTROY_INSTANCE = "BrotliEncoderDestroyInstance";
-    private static final String SET_PARAMETER = "BrotliEncoderSetParameter";
-    private static final String COMPRESS_STREAM = "BrotliEncoderCompressStream";
-    private static final String HAS_MORE_OUTPUT = "BrotliEncoderHasMoreOutput";
-    private static final String TAKE_OUTPUT = "BrotliEncoderTakeOutput";
-    private static final String IS_FINISHED = "BrotliEncoderIsFinished";
-    private static final String ATTACH_PREPARED_DICTIONARY = "BrotliEncoderAttachPreparedDictionary";
-    private static final String PREPARE_DICTIONARY = "BrotliEncoderPrepareDictionary";
-    private static final String DESTROY_PREPARED_DICTIONARY = "BrotliEncoderDestroyPreparedDictionary";
+    private static final String CREATE_INSTANCE = "brotli4j_BrotliEncoderCreateInstance";
+    private static final String DESTROY_INSTANCE = "brotli4j_BrotliEncoderDestroyInstance";
+    private static final String SET_PARAMETER = "brotli4j_BrotliEncoderSetParameter";
+    private static final String COMPRESS_STREAM = "brotli4j_BrotliEncoderCompressStream";
+    private static final String HAS_MORE_OUTPUT = "brotli4j_BrotliEncoderHasMoreOutput";
+    private static final String TAKE_OUTPUT = "brotli4j_BrotliEncoderTakeOutput";
+    private static final String IS_FINISHED = "brotli4j_BrotliEncoderIsFinished";
+    private static final String ATTACH_PREPARED_DICTIONARY = "brotli4j_BrotliEncoderAttachPreparedDictionary";
+    private static final String PREPARE_DICTIONARY = "brotli4j_BrotliEncoderPrepareDictionary";
+    private static final String DESTROY_PREPARED_DICTIONARY = "brotli4j_BrotliEncoderDestroyPreparedDictionary";
 
     // BrotliEncoderParameter (brotli/encode.h)
     private static final int PARAM_MODE = 0;
