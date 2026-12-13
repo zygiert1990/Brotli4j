@@ -44,27 +44,27 @@ NATIVES=(
     "native-osx-aarch64:osx-aarch64:libbrotli.dylib:arm64"
 )
 
-# C entry points used by the JNI wrappers and required by the direct FFM port.
+# Brotli4j-specific wrappers required by FFM; upstream Brotli symbols stay private.
 REQUIRED_EXPORTS=(
-    BrotliGetDictionary
-    BrotliSetDictionaryData
-    BrotliDecoderCreateInstance
-    BrotliDecoderDestroyInstance
-    BrotliDecoderDecompressStream
-    BrotliDecoderHasMoreOutput
-    BrotliDecoderTakeOutput
-    BrotliDecoderIsFinished
-    BrotliDecoderAttachDictionary
-    BrotliEncoderCreateInstance
-    BrotliEncoderDestroyInstance
-    BrotliEncoderSetParameter
-    BrotliEncoderCompressStream
-    BrotliEncoderHasMoreOutput
-    BrotliEncoderIsFinished
-    BrotliEncoderTakeOutput
-    BrotliEncoderPrepareDictionary
-    BrotliEncoderDestroyPreparedDictionary
-    BrotliEncoderAttachPreparedDictionary
+    brotli4j_BrotliGetDictionary
+    brotli4j_BrotliSetDictionaryData
+    brotli4j_BrotliDecoderCreateInstance
+    brotli4j_BrotliDecoderDestroyInstance
+    brotli4j_BrotliDecoderDecompressStream
+    brotli4j_BrotliDecoderHasMoreOutput
+    brotli4j_BrotliDecoderTakeOutput
+    brotli4j_BrotliDecoderIsFinished
+    brotli4j_BrotliDecoderAttachDictionary
+    brotli4j_BrotliEncoderCreateInstance
+    brotli4j_BrotliEncoderDestroyInstance
+    brotli4j_BrotliEncoderSetParameter
+    brotli4j_BrotliEncoderCompressStream
+    brotli4j_BrotliEncoderHasMoreOutput
+    brotli4j_BrotliEncoderIsFinished
+    brotli4j_BrotliEncoderTakeOutput
+    brotli4j_BrotliEncoderPrepareDictionary
+    brotli4j_BrotliEncoderDestroyPreparedDictionary
+    brotli4j_BrotliEncoderAttachPreparedDictionary
 )
 
 should_check() {
@@ -257,7 +257,7 @@ exported_symbols() {
         linux-*)
             # Ndx and Name are read from the end: ppc64le inserts "[<localentry>: 8]".
             readelf --dyn-syms --wide "$lib" |
-                awk '$4 == "FUNC" && ($5 == "GLOBAL" || $5 == "WEAK") &&
+                awk '($5 == "GLOBAL" || $5 == "WEAK") &&
                      ($6 == "DEFAULT" || $6 == "PROTECTED") && $(NF-1) != "UND" {
                          name = $NF; sub(/@.*/, "", name); print name
                      }'
@@ -290,6 +290,22 @@ check_exports() {
             missing=1
         fi
     done
+    # Check data as well as functions. Linker-generated symbols such as _init
+    # and __bss_start are allowed; upstream Brotli exports defeat isolation.
+    while IFS= read -r symbol; do
+        case "$symbol" in
+            Brotli*|_kBrotli*)
+                echo "FAIL  ${platform} - upstream Brotli export must be hidden: ${symbol}"
+                missing=1
+                ;;
+            brotli4j_*)
+                if ! printf '%s\n' "${REQUIRED_EXPORTS[@]}" | grep -Fxq "$symbol"; then
+                    echo "FAIL  ${platform} - unexpected FFM export: ${symbol}"
+                    missing=1
+                fi
+                ;;
+        esac
+    done <<< "$symbols"
     return "$missing"
 }
 
@@ -377,7 +393,7 @@ check_native() {
 
     local size
     size=$(wc -c < "$lib" | tr -d ' ')
-    echo "OK    ${platform} (${arch}, ${bits}-bit, ${size} bytes, ${#REQUIRED_EXPORTS[@]} C exports)"
+    echo "OK    ${platform} (${arch}, ${bits}-bit, ${size} bytes, ${#REQUIRED_EXPORTS[@]} required FFM exports)"
     return 0
 }
 
