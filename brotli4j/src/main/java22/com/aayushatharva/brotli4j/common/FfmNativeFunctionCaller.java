@@ -24,8 +24,8 @@ import static java.lang.foreign.ValueLayout.JAVA_INT;
  */
 final class FfmNativeFunctionCaller implements NativeFunctionCaller {
 
-    private static final String SET_DICTIONARY_DATA = "BrotliSetDictionaryData";
-    private static final String GET_DICTIONARY = "BrotliGetDictionary";
+    private static final String SET_DICTIONARY_DATA = "brotli4j_BrotliSetDictionaryData";
+    private static final String GET_DICTIONARY = "brotli4j_BrotliGetDictionary";
 
     private static final String[] SYMBOLS = {SET_DICTIONARY_DATA, GET_DICTIONARY};
     // Benign race: at worst two threads both look the symbols up.

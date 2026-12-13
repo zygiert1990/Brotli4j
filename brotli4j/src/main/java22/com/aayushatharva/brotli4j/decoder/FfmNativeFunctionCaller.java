@@ -28,13 +28,13 @@ import static java.lang.foreign.ValueLayout.JAVA_INT;
  */
 final class FfmNativeFunctionCaller implements NativeFunctionCaller {
 
-    private static final String CREATE_INSTANCE = "BrotliDecoderCreateInstance";
-    private static final String DESTROY_INSTANCE = "BrotliDecoderDestroyInstance";
-    private static final String DECOMPRESS_STREAM = "BrotliDecoderDecompressStream";
-    private static final String HAS_MORE_OUTPUT = "BrotliDecoderHasMoreOutput";
-    private static final String TAKE_OUTPUT = "BrotliDecoderTakeOutput";
-    private static final String IS_FINISHED = "BrotliDecoderIsFinished";
-    private static final String ATTACH_DICTIONARY = "BrotliDecoderAttachDictionary";
+    private static final String CREATE_INSTANCE = "brotli4j_BrotliDecoderCreateInstance";
+    private static final String DESTROY_INSTANCE = "brotli4j_BrotliDecoderDestroyInstance";
+    private static final String DECOMPRESS_STREAM = "brotli4j_BrotliDecoderDecompressStream";
+    private static final String HAS_MORE_OUTPUT = "brotli4j_BrotliDecoderHasMoreOutput";
+    private static final String TAKE_OUTPUT = "brotli4j_BrotliDecoderTakeOutput";
+    private static final String IS_FINISHED = "brotli4j_BrotliDecoderIsFinished";
+    private static final String ATTACH_DICTIONARY = "brotli4j_BrotliDecoderAttachDictionary";
 
     // BrotliDecoderResult (brotli/decode.h)
     private static final int RESULT_SUCCESS = 1;
